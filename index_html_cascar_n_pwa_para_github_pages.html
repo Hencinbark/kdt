@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mis Finanzas</title>
+
+  <!-- Manifiesto e Ícono Personalizado -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #0f172a;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    /* Pantalla de carga mientras Google verifica tu sesión privada */
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      gap: 14px;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(16, 185, 129, 0.2);
+      border-top-color: #10b981;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <span style="font-size: 13px; color: #94a3b8;">Conectando con tu panel privado...</span>
+  </div>
+
+  <!-- REEMPLAZA "https://script.google.com/macros/s/AKfycbwKyOSzZYJ-mqhIIGL63o-kq6dT4NRch7izgoPlh6dO0XH3xRH_QQPlNrq06999-Lbg/exec" CON EL ENLACE /exec DE TU GOOGLE APPS SCRIPT -->
+  <iframe
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbwKyOSzZYJ-mqhIIGL63o-kq6dT4NRch7izgoPlh6dO0XH3xRH_QQPlNrq06999-Lbg/exec"
+    allow="clipboard-read; clipboard-write"
+    onload="document.getElementById('loader').style.opacity = '0'; setTimeout(() => document.getElementById('loader').style.display = 'none', 300);"
+  ></iframe>
+
+  <script>
+    // Registrar Service Worker obligatorio para que Android permita instalar como App
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW error:', err));
+      });
+    }
+  </script>
+</body>
+</html>
